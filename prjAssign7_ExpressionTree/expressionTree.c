@@ -185,7 +185,7 @@ int main(void)
 	char postfix[100];
 	int ch,cnt=1;
 
-	printf("\nEnter a String : ");
+	printf("\nEnter a Postfix String : ");
 	scanf(" %[^\n]%*c",postfix);
 
 	create(&root,postfix);

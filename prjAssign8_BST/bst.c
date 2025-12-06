@@ -198,44 +198,71 @@ int search(struct bst **froot, struct bst **fkey)
 	return found;
 }
 
-void delete(struct bst **froot, struct bst **fnewnode)
+struct bst *MinNode(struct bst *root)
+{
+    struct bst *curr = root;
+    while (curr->left != NULL)
+    {
+        curr = curr->left;
+    }
+    return curr;
+}
+
+struct bst *deleteNode(struct bst **froot, int key)
 {
 	struct bst *root=NULL;
-	struct bst *newnode=NULL;
-	struct bst *temp=NULL;
-	struct stack *top=NULL;
-	int found=0;
 
 	root=*froot;
-	newnode=*fnewnode;
-	temp=*froot;
 
-	found=search(&root,&newnode);
-	if(found==0)
-	{
-		while(temp!=NULL || top!=NULL)
+    if (root == NULL)
+    {
+        return root;
+    }
+
+    if (key > root->data)
+    {
+        root->right = deleteNode(&root->right, key);
+    }
+    else if (key < root->data)
+    {
+        root->left = deleteNode(&root->left, key);
+    }
+    else
+    {
+        // no child -> leaf node
+        if (root->left == NULL && root->right == NULL)
+        {
+            free(root);
+            return NULL;
+        }
+        // only 1 child
+		else if (root->left != NULL && root->right == NULL)
 		{
-			while(temp!=NULL)
-			{
-				push(&top,&temp);
-				temp=temp->left;
-			}
-			pop(&top,&temp);
-			if(temp->left==NULL && temp->right==NULL)
-			{
+			struct bst *temp = root->left;
+			root->left = NULL;
+			free(root);
+			return temp;
+		}
+		else if (root->right != NULL && root->left == NULL)
+		{
+			struct bst *temp = root->right;
+			root->right = NULL;
+			free(root);
+			return temp;
+		}
 
-			}
-			temp=temp->right;
+		// 2 child nodes
+		else
+		{
+			struct bst *temp = MinNode(root->right);
+			root->data = temp->data;
+			root->right = deleteNode(&root->right, temp->data);
 		}
 	}
-	else
-	{
-		printf("\nNumber NOT Found");
-	}
 
-	*froot=root;
-	*fnewnode=newnode;
+    *froot=root;
 
+	return root;
 }
 
 void inorder(struct bst **froot)
@@ -307,6 +334,7 @@ int main(void)
 	char ans;
 	int cnt=1;
 	int found=1;
+	int data=0;
 
 	do
 	{
@@ -341,17 +369,9 @@ int main(void)
 			break;
 
 		case 2:
-			key=(struct bst *)calloc(1,sizeof(struct bst));
-			printf("\nEnter Number to Delete :");
-			scanf("%d",&key->data);
-			newnode->freq=1;
-			newnode->left=NULL;
-			newnode->right=NULL;
-
-			delete(&);
-
-
-			free(key);
+			printf("\nEnter the data: ");
+			scanf("%d", &data);
+			root = deleteNode(&root, data);
 			break;
 
 		case 3:
