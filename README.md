@@ -1,9 +1,5 @@
 # Data Structures (DS) Lab
 
-![Language](https://img.shields.io/badge/language-C-blue)
-![Compiler](https://img.shields.io/badge/compiler-GCC-green)
-![IDE](https://img.shields.io/badge/IDE-Eclipse%20CDT-purple)
-
 C implementations of the assignments for the **Data Structures** lab. The programs cover searching and sorting, linked lists, stacks, queues, trees, hashing and graph algorithms, with a focus on dynamic memory management. Every program is a menu-driven console application.
 
 **Author:** Swarali Marwadi ([@swarali-marwadi](https://github.com/swarali-marwadi))
